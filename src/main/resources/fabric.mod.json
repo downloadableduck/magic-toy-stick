@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "id": "magic-toy-stick",
+  "version": "${version}",
+  "name": "Magic Toy Stick",
+  "description": "Adds the Magic Toy Stick to your game, a destructive weapon based off of the Magic Toy Stick from Hypixel.",
+  "authors": [
+    "downloadableduck"
+  ],
+  "contact": {
+    "homepage": "https://fabricmc.net/",
+    "sources": "https://github.com/FabricMC/fabric-example-mod"
+  },
+  "license": "CC0-1.0",
+  "icon": "assets/magic-toy-stick/textures/item/magic_toy_stick.png",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "com.jeff.toystick.Initializer"
+    ],
+    "client": [
+      "com.jeff.toystick.client.MagicToyStickClient"
+    ]
+  },
+  "mixins": [
+    "magic-toy-stick.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.18.6",
+    "minecraft": "~26.1",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
+}
