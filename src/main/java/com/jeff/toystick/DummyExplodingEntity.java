@@ -12,14 +12,9 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.NotNull;
 
-import java.util.Optional;
-
 public class DummyExplodingEntity extends LivingEntity {
     static Vec3 vec3 = new Vec3(0, 0, 0);
     final Level level;
-    float x = (float) this.getX();
-    float y= (float) this.getY();
-    float z = (float) this.getZ();
 
     public DummyExplodingEntity(EntityType<? extends @NotNull LivingEntity> type, Level level) {
         super(type, level);
@@ -39,12 +34,12 @@ public class DummyExplodingEntity extends LivingEntity {
                         null,
                         new ExplosionDamageCalculator() {
                             @Override
-                            public float getEntityDamageAmount(Explosion explosion, Entity entity, float f) {
+                            public float getEntityDamageAmount(@NotNull Explosion explosion, @NotNull Entity entity, float f) {
                                 return 0;
                             }
                         },
                         this.getX(), this.getY(), this.getZ(),
-                        15.0f,
+                        20.0f,
                         false,
                         Level.ExplosionInteraction.BLOCK
                 );
@@ -60,9 +55,9 @@ public class DummyExplodingEntity extends LivingEntity {
 
     public void createParticles() {
         if (level instanceof ServerLevel serverLevel) {
-                serverLevel.sendParticles(ParticleTypes.CLOUD,
-                        this.getX(), this.getY(), this.getZ(),
-                        10, 0.1, 0.1, 0.1, 0.05);
+            serverLevel.sendParticles(ParticleTypes.CLOUD,
+                    this.getX(), this.getY(), this.getZ(),
+                    10, 0.1, 0.1, 0.1, 0.05);
         }
     }
 }

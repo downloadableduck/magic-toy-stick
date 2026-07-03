@@ -1,12 +1,13 @@
 package com.jeff.toystick;
 
 import net.minecraft.core.Registry;
-import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.effect.MobEffectInstance;
@@ -69,6 +70,7 @@ public class ToyStickItem extends Item {
                 DummyExplodingEntity.vec3 = lookDir;
                 dummyExplodingEntity.setPos(player.position());
                 serverLevel.addFreshEntity(dummyExplodingEntity);
+                serverLevel.playSound(null, player.getOnPos(), SoundEvents.FIREWORK_ROCKET_LAUNCH, SoundSource.PLAYERS, 2.0f, 1.0f);
             }
         }
         return InteractionResult.SUCCESS;

@@ -8,10 +8,11 @@
     "downloadableduck"
   ],
   "contact": {
-    "homepage": "https://fabricmc.net/",
-    "sources": "https://github.com/FabricMC/fabric-example-mod"
+    "homepage": "https://modrinth.com/mod/magic-toy-stick",
+    "sources": "https://github.com/downloadableduck/magic-toy-stick",
+    "issues": "https://github.com/downloadableduck/magic-toy-stick/issues"
   },
-  "license": "CC0-1.0",
+  "license": "MIT",
   "icon": "assets/magic-toy-stick/textures/item/magic_toy_stick.png",
   "environment": "*",
   "entrypoints": {
